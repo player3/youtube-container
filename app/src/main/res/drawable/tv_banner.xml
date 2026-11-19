@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Dark obsidian background -->
+    <path
+        android:fillColor="#12141B"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Subtle red accent glow bar on left -->
+    <path
+        android:fillColor="#FF2E3B"
+        android:pathData="M0,0h10v180h-10z" />
+
+    <!-- YouTube rounded play tile -->
+    <path
+        android:fillColor="#FF2E3B"
+        android:pathData="M56,48 h96 a20,20 0 0 1 20,20 v44 a20,20 0 0 1 -20,20 h-96 a20,20 0 0 1 -20,-20 v-44 a20,20 0 0 1 20,-20 z" />
+
+    <!-- White play triangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M94,70 L128,90 L94,110 Z" />
+
+    <!-- Green AdBlock shield badge -->
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M230,44 L274,60 L274,94 C274,118 255,134 230,142 C205,134 186,118 186,94 L186,60 Z" />
+
+    <!-- Shield inner checkmark -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M212,92 L225,106 L250,78"
+        android:strokeWidth="8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

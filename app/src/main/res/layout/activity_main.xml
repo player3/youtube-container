@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg_black"
+    android:keepScreenOn="true">
+
+    <!-- Main YouTube TV WebView Container -->
+    <com.youtubecontainer.tv.webview.TvWebView
+        android:id="@+id/tvWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <!-- Loading & Error Overlay -->
+    <LinearLayout
+        android:id="@+id/loadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E60F0F12"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="visible">
+
+        <ProgressBar
+            android:id="@+id/loadingSpinner"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:indeterminate="true" />
+
+        <TextView
+            android:id="@+id/loadingMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/loading_youtube_tv"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="18sp" />
+
+        <LinearLayout
+            android:id="@+id/errorActionsContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/btnRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_tv_focus_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="12dp"
+                android:text="@string/retry"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/btnErrorSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_tv_focus_item"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingHorizontal="24dp"
+                android:paddingVertical="12dp"
+                android:text="@string/open_settings"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Floating TV Toast Banner (SponsorBlock skip & first-launch hint) -->
+    <com.youtubecontainer.tv.ui.ToastBannerView
+        android:id="@+id/toastBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="36dp"
+        android:visibility="gone" />
+
+    <!-- Right Side TV Settings Drawer Overlay -->
+    <include
+        android:id="@+id/settingsOverlayRoot"
+        layout="@layout/view_settings_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+</FrameLayout>

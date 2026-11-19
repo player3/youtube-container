@@ -1,0 +1,78 @@
+! YouTube TV AdFree - Built-in Default AdBlock Ruleset
+! Supports EasyList / AdGuard syntax subset:
+!   @@...      -> Allowlist exception (checked first)
+!   ||domain^  -> Domain & subdomain block
+!   /regex/    -> Regex URL match
+!   ##selector -> Cosmetic CSS hiding rule
+!   substring  -> Plain URL substring match
+
+! ===== Critical Allowlist (Never break playback, login, or watch history) =====
+@@||googlevideo.com/videoplayback^
+@@||accounts.google.com^
+@@||accounts.youtube.com^
+@@||myaccount.google.com^
+@@||youtube.com/api/stats/watchtime^
+@@||youtube.com/api/stats/playback^
+@@||youtube.com/api/stats/qoe^
+@@||youtube.com/youtubei/v1/player^
+@@||youtube.com/youtubei/v1/next^
+@@||youtube.com/youtubei/v1/browse^
+@@||youtube.com/youtubei/v1/search^
+@@||youtube.com/tv^
+@@||i.ytimg.com^
+@@||yt3.ggpht.com^
+@@||fonts.gstatic.com^
+
+! ===== Google / YouTube Ad Networks & Tracking Domains =====
+||doubleclick.net^
+||googleadservices.com^
+||googlesyndication.com^
+||adservice.google.com^
+||ads.youtube.com^
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||securepubads.g.doubleclick.net^
+||pubads.g.doubleclick.net^
+||googleads.g.doubleclick.net^
+||ad.doubleclick.net^
+||static.doubleclick.net^
+||m.doubleclick.net^
+||mediavisor.doubleclick.net^
+||partnerad.l.doubleclick.net^
+||fundingchoicesmessages.google.com^
+||imasdk.googleapis.com^
+||s0.2mdn.net^
+||2mdn.net^
+||googletagmanager.com^
+||google-analytics.com^
+||ssl.google-analytics.com^
+
+! ===== YouTube Ad API & Telemetry Endpoints =====
+/pagead/
+/api/stats/ads
+/ptracking
+/get_midroll_info
+/pcs/activeview
+/generate_204?
+/youtubei/v1/log_event
+/youtubei/v1/att/get
+/ad_data_204
+&oad=
+?oad=
+&adformat=
+&ad_type=
+&adurl=
+&ctier=L&
+
+! ===== Cosmetic Hiding Rules (Leanback TV & Web) =====
+##ytlr-ad-overlay-renderer
+##ytlr-ad-player-overlay
+##ytlr-promoted-sparkles-web-renderer
+##ytd-ad-slot-renderer
+##ytd-display-ad-renderer
+##ytd-promoted-sparkles-web-renderer
+##ytd-in-feed-ad-layout-renderer
+##ytd-banner-promo-renderer
+##.ytp-ad-overlay-container
+##.ytp-ad-module
+##.ytp-ad-text-overlay
