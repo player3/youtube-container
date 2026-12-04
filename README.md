@@ -1,5 +1,7 @@
 # YouTube TV AdFree
 
+[![Build APK](https://github.com/player3/youtube-container/actions/workflows/build-apk.yml/badge.svg)](https://github.com/player3/youtube-container/actions/workflows/build-apk.yml)
+
 ![YouTube TV AdFree](artwork/branding/youtube-tv-banner-imagegen.png)
 
 面向 Android TV 的非官方 YouTube 网页播放器，使用 Android WebView 加载 YouTube 的电视界面，支持遥控器操作、广告过滤、SponsorBlock、后台播放和画质偏好设置。
@@ -44,6 +46,26 @@ sdk.dir=/path/to/Android/sdk
 ```
 
 构建结果：`app/build/outputs/apk/debug/app-debug.apk`。
+
+## GitHub Actions 自动打包
+
+[Build APK 工作流](https://github.com/player3/youtube-container/actions/workflows/build-apk.yml) 会在以下情况下运行：
+
+- 推送到 `main` 分支或推送 `v*` 标签。
+- 向 `main` 提交 Pull Request。
+- 在 Actions 页面选择 **Build APK → Run workflow** 手动触发。
+
+工作流会设置 Java 17、Node.js 22 和 Android SDK，执行 Kotlin/JavaScript 测试，随后生成 Debug APK。无需配置 GitHub Secrets。
+
+运行成功后，打开对应运行记录，在页面下方 **Artifacts** 下载 `youtube-tv-adfree-debug-运行编号`。解压后包含：
+
+- `youtube-tv-adfree-debug-提交短哈希.apk`：可直接安装的调试版。
+- `SHA256SUMS.txt`：APK 的 SHA-256 校验值。
+- `output-metadata.json`：包名、版本等构建信息。
+
+APK 产物保留 30 天，测试报告保留 14 天。测试失败时也会尝试上传已生成的报告；APK 仅在测试与构建均成功后上传。
+
+CI 使用运行器生成的调试签名，与本机 APK 或其他运行器生成的签名可能不同。签名不一致时无法直接覆盖安装，卸载旧版后安装会清除其应用数据。需要长期稳定覆盖升级时，应配置单独的正式签名流程；请勿将私钥提交到仓库。
 
 ## 安装到电视
 
