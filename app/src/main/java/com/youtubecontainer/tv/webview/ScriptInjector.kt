@@ -63,6 +63,7 @@ class ScriptInjector(private val context: Context) {
         )
 
         private val JS_MODULE_ASSETS = listOf(
+            "js/00_media_capabilities.js",
             "js/01_innertube_pruner.js",
             "js/02_player_dom_guard.js",
             "js/03_sponsorblock.js",

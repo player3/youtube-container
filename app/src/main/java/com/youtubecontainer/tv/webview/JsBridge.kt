@@ -25,6 +25,12 @@ class JsBridge(
     private val callbacks: JsBridgeCallbacks
 ) {
 
+    private val videoCapabilityChecker = VideoCapabilityChecker()
+
+    @JavascriptInterface
+    fun checkVideoCapability(contentType: String?): Int =
+        contentType?.let(videoCapabilityChecker::check) ?: -1
+
     @JavascriptInterface
     fun onInnertubeAdStripped(source: String?, count: Int) {
         adBlockStats.recordInnertubeStrip(source ?: "api", count)

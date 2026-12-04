@@ -8,3 +8,16 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Local caches, signing material and distributable binaries
+.kotlin/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.hprof
+signing.properties
+keystore.properties
+.env
+.env.*
+!.env.example

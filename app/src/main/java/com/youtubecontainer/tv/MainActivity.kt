@@ -153,8 +153,11 @@ class MainActivity : AppCompatActivity() {
         settings.domStorageEnabled = true
         settings.databaseEnabled = true
         settings.mediaPlaybackRequiresUserGesture = false
-        settings.useWideViewPort = true
-        settings.loadWithOverviewMode = true
+        // YouTube TV sizes and centers its canvas against the WebView viewport.
+        // Desktop overview scaling makes that canvas taller than the root element,
+        // clipping the top of the UI and leaving a black strip at the bottom.
+        settings.useWideViewPort = false
+        settings.loadWithOverviewMode = false
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         settings.cacheMode = WebSettings.LOAD_DEFAULT
         settings.userAgentString = config.userAgentPreset.userAgent
